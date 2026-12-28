@@ -1,448 +1,594 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#3a1218" />
-  <title>Darshan & Nishi — Wedding Invitation</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#25131a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Darshan & Nishi — Wedding Celebration">
+  <meta property="og:description" content="With love, we invite you to celebrate Darshan & Nishi.">
+  <meta property="og:image" content="preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Darshan & Nishi — Wedding Celebration">
+  <meta name="twitter:description" content="With love, we invite you to celebrate Darshan & Nishi.">
+  <meta name="twitter:image" content="preview.jpg">
+  <title>Darshan & Nishi — Wedding Celebration</title>
+  <link rel="manifest" href="manifest.json">
   <style>
     :root {
-      --haldi-1: #ffdf5d;
-      --haldi-2: #f4b41a;
-      --haldi-3: #e07a16;
-      --haldi-ink: #3c2204;
-      --sangeet-bg: #09080f;
-      --sangeet-gold: #f5d77f;
-      --petal-gold: #f4b41a;
-      --petal-marigold: #ea6b14;
-      --petal-rose: #9b1d36;
-      --petal-jasmine: #fff8eb;
+      --ink: #2a1b20;
+      --paper: #fff8ed;
+      --gold: #d6ad63;
+      --marigold: #f4b51c;
+      --haldi-deep: #d98a0b;
+      --wine: #6d263d;
+      --night: #090912;
+      --night-2: #171426;
+      --cream: #f8e8cb;
+      --page-pad: clamp(1.25rem, 5vw, 3rem);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       scroll-snap-type: y mandatory;
-      -webkit-tap-highlight-color: transparent;
+      background: var(--night);
     }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--sangeet-bg);
-      color: #fff;
+      margin: 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
       overflow-x: hidden;
+      background: var(--night);
     }
-    body.locked {
-      overflow: hidden;
-      height: 100vh;
-      height: 100dvh;
-    }
+    body.curtain-closed { overflow: hidden; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
 
-    /* ===== 1. TAP TO OPEN + INDIAN FLOWER CURTAIN ===== */
-    #flower-curtain {
-      position: fixed;
-      inset: 0;
-      height: 100vh;
-      height: 100dvh;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: radial-gradient(circle at center, #5c1421 0%, #26070d 100%);
-      transition: opacity 0.6s ease 0.85s, visibility 0.6s ease 0.85s;
-    }
-    #flower-curtain.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .flower-panel {
-      position: absolute;
-      inset: -12%;
-      background-repeat: repeat;
-      background-size: 150px 150px;
-      will-change: transform, opacity;
-      transition: transform 1.15s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.9s ease 0.2s;
-    }
-
-    /* Dense Indian floral pattern via SVG data URI */
-    .flower-panel.left {
-      clip-path: inset(0 48% 0 0);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='35' cy='38' r='26' fill='%23f4b41a'/%3E%3Ccircle cx='35' cy='38' r='16' fill='%23ea6b14'/%3E%3Ccircle cx='35' cy='38' r='7' fill='%23ffd94a'/%3E%3Ccircle cx='112' cy='96' r='28' fill='%239b1d36'/%3E%3Ccircle cx='112' cy='96' r='15' fill='%23c92a49'/%3E%3Ccircle cx='112' cy='96' r='6' fill='%23f5d77f'/%3E%3Ccircle cx='115' cy='28' r='12' fill='%23fff8eb'/%3E%3Ccircle cx='42' cy='118' r='11' fill='%23fff8eb'/%3E%3C/svg%3E");
-    }
-    .flower-panel.right {
-      clip-path: inset(0 0 0 48%);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='45' cy='84' r='27' fill='%23ea6b14'/%3E%3Ccircle cx='45' cy='84' r='15' fill='%23f4b41a'/%3E%3Ccircle cx='118' cy='42' r='25' fill='%239b1d36'/%3E%3Ccircle cx='118' cy='42' r='12' fill='%23f5d77f'/%3E%3Ccircle cx='106' cy='122' r='12' fill='%23fff8eb'/%3E%3C/svg%3E");
-    }
-
-    @keyframes flowerShake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      20% { transform: translate(-8px, 4px) rotate(-1.5deg); }
-      40% { transform: translate(8px, -5px) rotate(1.5deg); }
-      60% { transform: translate(-6px, -3px) rotate(-1deg); }
-      80% { transform: translate(6px, 3px) rotate(1deg); }
-    }
-
-    #flower-curtain.shaking .flower-panel {
-      animation: flowerShake 0.42s ease-in-out;
-    }
-    #flower-curtain.opening .flower-panel.left {
-      transform: translate(-115%, -14%) scale(1.12) rotate(-10deg);
-      opacity: 0;
-    }
-    #flower-curtain.opening .flower-panel.right {
-      transform: translate(115%, 14%) scale(1.12) rotate(10deg);
-      opacity: 0;
-    }
-
-    .open-trigger {
-      position: relative;
-      z-index: 2;
-      background: rgba(34, 8, 13, 0.78);
-      border: 1.5px solid var(--sangeet-gold);
-      color: var(--sangeet-gold);
-      padding: 16px 38px;
-      border-radius: 999px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s ease, opacity 0.35s ease;
-    }
-    .open-trigger:active { transform: scale(0.96); }
-    #flower-curtain.shaking .open-trigger,
-    #flower-curtain.opening .open-trigger {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-
-    /* ===== EVENT PAGES ===== */
     .event-page {
       position: relative;
       min-height: 100vh;
       min-height: 100dvh;
       width: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
       overflow: hidden;
-      padding:
-        max(36px, env(safe-area-inset-top))
-        24px
-        calc(28px + env(safe-area-inset-bottom));
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
     }
-    .event-page.hidden-event { display: none; }
-
-    .stage-content {
-      position: relative;
-      z-index: 3;
+    .scene-inner {
+      width: min(100%, 780px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: calc(2.5rem + var(--safe-top)) calc(var(--page-pad) + var(--safe-right))
+               calc(5.5rem + var(--safe-bottom)) calc(var(--page-pad) + var(--safe-left));
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      gap: 14px;
-      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.65s ease;
-    }
-    .event-page.retracting .stage-content {
-      transform: translateY(-70px) scale(0.86);
-      opacity: 0;
-    }
-
-    .event-label {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3rem, 12vw, 4.4rem);
-      line-height: 1;
-      font-weight: 400;
-    }
-
-    .scroll-cue {
       position: relative;
-      z-index: 4;
-      background: none;
-      border: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 3.5px;
+      z-index: 2;
+    }
+    .eyebrow {
+      margin: 0 0 .8rem;
+      font: 600 .68rem/1.4 Arial, sans-serif;
+      letter-spacing: .32em;
       text-transform: uppercase;
+    }
+    .couple-names {
+      margin: .25rem 0;
+      font-size: clamp(2.8rem, 12vw, 5.7rem);
+      line-height: .98;
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+    .ampersand { color: var(--gold); font-style: italic; }
+    .event-title {
+      margin: 1.1rem 0 0;
+      font: 600 .75rem/1.4 Arial, sans-serif;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+    .scroll-cue {
+      position: absolute;
+      z-index: 5;
+      bottom: calc(1.25rem + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      border: 0;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      gap: .4rem;
+      justify-items: center;
+      padding: .7rem 1.2rem;
       cursor: pointer;
-      padding: 10px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      font: 600 .62rem/1 Arial, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      opacity: .85;
     }
     .scroll-cue::after {
       content: "";
-      width: 11px;
-      height: 11px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg);
-      animation: cueBounce 1.6s infinite;
+      width: 1px;
+      height: 26px;
+      background: currentColor;
+      opacity: .65;
+      animation: cue 1.5s ease-in-out infinite;
+      transform-origin: top;
     }
-    @keyframes cueBounce {
-      0%, 100% { transform: rotate(45deg) translate(0, 0); }
-      50% { transform: rotate(45deg) translate(4px, 4px); }
-    }
+    @keyframes cue { 0%,100% { transform: scaleY(.55); opacity: .35; } 50% { transform: scaleY(1); opacity: .9; } }
 
-    /* ===== 2. HALDI PAGE (LIVE YELLOW FLOW) ===== */
-    #page-h {
-      color: var(--haldi-ink);
-      background: linear-gradient(135deg, var(--haldi-1), var(--haldi-2), var(--haldi-3), var(--haldi-1));
-      background-size: 320% 320%;
-      animation: haldiFlow 9s ease-in-out infinite;
+    /* Flower curtain: swap these inline SVG flower motifs for a full-bleed floral image if desired. */
+    #flower-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #5a1725;
+      overflow: hidden;
+      transition: visibility 0s linear 1.25s;
     }
-    #page-h::before {
+    #flower-curtain.is-opening { visibility: hidden; pointer-events: none; }
+    .flower-panel {
+      position: relative;
+      min-width: 0;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(255,205,66,.28), transparent 33%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,245,215,.16), transparent 30%),
+        linear-gradient(135deg, #7b1d2c, #3c1324 70%, #5b1728);
+      transition: transform 1.15s cubic-bezier(.72,0,.2,1);
+      overflow: hidden;
+    }
+    .flower-panel::before {
       content: "";
       position: absolute;
-      inset: -35%;
+      inset: -8%;
+      opacity: .96;
+      background-image:
+        radial-gradient(ellipse at 10% 12%, #f4a900 0 2.1%, transparent 2.4%),
+        radial-gradient(ellipse at 15% 17%, #e86d12 0 1.9%, transparent 2.2%),
+        radial-gradient(ellipse at 24% 8%, #f9c84a 0 2%, transparent 2.3%),
+        radial-gradient(ellipse at 35% 20%, #9c1e35 0 2.5%, transparent 2.8%),
+        radial-gradient(ellipse at 45% 9%, #fff0d3 0 1.4%, transparent 1.7%),
+        radial-gradient(ellipse at 58% 18%, #e99c18 0 2.2%, transparent 2.5%),
+        radial-gradient(ellipse at 72% 8%, #fff2d9 0 1.6%, transparent 1.9%),
+        radial-gradient(ellipse at 84% 22%, #d93e42 0 2.4%, transparent 2.7%),
+        radial-gradient(ellipse at 93% 9%, #f6b51d 0 2%, transparent 2.3%),
+        radial-gradient(ellipse at 8% 43%, #fff0d5 0 1.7%, transparent 2%),
+        radial-gradient(ellipse at 22% 38%, #e97812 0 2.4%, transparent 2.7%),
+        radial-gradient(ellipse at 39% 48%, #f4b91e 0 2.3%, transparent 2.6%),
+        radial-gradient(ellipse at 55% 38%, #a91e3c 0 2.8%, transparent 3.1%),
+        radial-gradient(ellipse at 70% 47%, #fff0d3 0 1.6%, transparent 1.9%),
+        radial-gradient(ellipse at 88% 42%, #ef9d12 0 2.4%, transparent 2.7%),
+        radial-gradient(ellipse at 13% 72%, #d93e42 0 2.6%, transparent 2.9%),
+        radial-gradient(ellipse at 31% 80%, #fff1d6 0 1.7%, transparent 2%),
+        radial-gradient(ellipse at 50% 70%, #efaa18 0 2.5%, transparent 2.8%),
+        radial-gradient(ellipse at 67% 82%, #e86c12 0 2.2%, transparent 2.5%),
+        radial-gradient(ellipse at 87% 74%, #fff0d3 0 1.6%, transparent 1.9%),
+        radial-gradient(ellipse at 8% 96%, #f2b51c 0 2.5%, transparent 2.8%),
+        radial-gradient(ellipse at 42% 96%, #a91e3c 0 2.5%, transparent 2.8%),
+        radial-gradient(ellipse at 78% 96%, #f8c94d 0 2.3%, transparent 2.6%);
+      background-size: 100% 100%;
+      filter: saturate(1.2);
+    }
+    .flower-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(circle at 25% 35%, rgba(255, 246, 179, 0.75) 0%, transparent 45%),
-        radial-gradient(circle at 75% 65%, rgba(224, 108, 12, 0.55) 0%, transparent 50%);
-      filter: blur(28px);
-      animation: haldiBlob 11s ease-in-out infinite alternate;
-      pointer-events: none;
+        radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(25,5,15,.24) 100%),
+        repeating-radial-gradient(ellipse at 30% 40%, rgba(255,255,255,.07) 0 1px, transparent 2px 9px);
+      mix-blend-mode: soft-light;
     }
-    @keyframes haldiFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .flower-panel.left { border-right: 1px solid rgba(255,220,150,.25); }
+    .flower-panel.right { border-left: 1px solid rgba(255,220,150,.25); }
+    #flower-curtain.is-shaking .flower-panel { animation: curtain-shake .42s ease-in-out; }
+    #flower-curtain.is-opening .flower-panel.left { transform: translateX(-105%); }
+    #flower-curtain.is-opening .flower-panel.right { transform: translateX(105%); }
+    @keyframes curtain-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+    .open-button {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      min-width: 166px;
+      padding: 1rem 1.4rem;
+      border: 1px solid rgba(255,231,184,.8);
+      border-radius: 999px;
+      background: rgba(45,12,24,.78);
+      color: #fff4dc;
+      box-shadow: 0 8px 40px rgba(0,0,0,.3);
+      font: 600 .68rem/1 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .25s ease, transform .25s ease;
     }
-    @keyframes haldiBlob {
-      0% { transform: translate(-6%, -4%) scale(1); }
-      100% { transform: translate(7%, 6%) scale(1.12); }
-    }
+    #flower-curtain.is-shaking .open-button { opacity: 0; transform: translate(-50%,-50%) scale(.92); }
 
-    .couple-art {
-      width: min(300px, 78vw);
+    /* Haldi */
+    #page-h {
+      color: #5b2d08;
+      background:
+        radial-gradient(ellipse at 18% 22%, rgba(255,245,165,.8), transparent 34%),
+        radial-gradient(ellipse at 82% 76%, rgba(255,184,40,.6), transparent 35%),
+        linear-gradient(145deg, #ffd85b, #f4b51c 52%, #e99412);
+    }
+    #page-h::before, #page-h::after {
+      content: "";
+      position: absolute;
+      width: 70vw;
+      height: 70vw;
+      max-width: 650px;
+      max-height: 650px;
+      border-radius: 50%;
+      filter: blur(38px);
+      opacity: .35;
+      z-index: 0;
+      animation: haldi-blob 13s ease-in-out infinite alternate;
+      background: #fff3a4;
+    }
+    #page-h::before { top: -25%; left: -25%; }
+    #page-h::after { bottom: -30%; right: -20%; background: #f47e12; animation-delay: -6s; }
+    @keyframes haldi-blob { to { transform: translate(18vw,12vh) scale(1.2); } }
+    .haldi-art {
+      width: min(84vw, 430px);
       height: auto;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.25));
+      max-height: 48vh;
+      overflow: visible;
+      filter: drop-shadow(0 18px 16px rgba(119,65,0,.16));
+      animation: couple-float 5s ease-in-out infinite;
     }
+    @keyframes couple-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .haldi-caption { margin-top: 1.1rem; font: 600 .7rem/1.5 Arial,sans-serif; letter-spacing: .28em; text-transform: uppercase; }
 
-    /* ===== 3. SANGEET PAGE (DARK, SPOTLIGHT, SPINNING, GLITTER) ===== */
+    /* Sangeet */
     #page-s {
-      color: var(--sangeet-gold);
-      background: radial-gradient(circle at 50% 15%, #1d1930 0%, var(--sangeet-bg) 72%);
+      color: #f5e9dc;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(111,91,153,.32), transparent 42%),
+        linear-gradient(180deg, #171426, #080811 72%);
     }
-
     .spotlight {
       position: absolute;
-      top: -12%;
+      z-index: 0;
+      top: -3%;
       left: 50%;
-      width: min(460px, 120vw);
-      height: 115%;
+      width: min(92vw, 680px);
+      height: 82vh;
       transform: translateX(-50%);
-      background: conic-gradient(
-        from 180deg at 50% 0%,
-        transparent 158deg,
-        rgba(255, 244, 204, 0.22) 174deg,
-        rgba(255, 244, 204, 0.34) 180deg,
-        rgba(255, 244, 204, 0.22) 186deg,
-        transparent 202deg
-      );
-      filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,232,186,.23), rgba(194,160,255,.07) 48%, transparent 90%);
+      clip-path: polygon(43% 0,57% 0,100% 100%,0 100%);
+      filter: blur(8px);
       pointer-events: none;
-      z-index: 1;
     }
-
-    #glitter-canvas {
+    #glitter {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 1;
       pointer-events: none;
-      z-index: 2;
     }
-
-    .dance-spinner {
+    .dance-art {
+      width: min(82vw, 400px);
+      max-height: 47vh;
+      height: auto;
+      filter: drop-shadow(0 22px 30px rgba(0,0,0,.5));
       transform-style: preserve-3d;
-      animation: slowDanceSpin 9s ease-in-out infinite;
+      animation: dance-sway 6s ease-in-out infinite;
     }
-    @keyframes slowDanceSpin {
-      0%, 100% { transform: rotateY(-22deg) rotate(-1.5deg); }
-      50% { transform: rotateY(22deg) rotate(1.5deg); }
+    @keyframes dance-sway {
+      0%,100% { transform: perspective(700px) rotateY(-8deg) rotateZ(-1deg) translateY(0); }
+      50% { transform: perspective(700px) rotateY(8deg) rotateZ(1deg) translateY(-7px); }
     }
+    .sangeet-sub { color: #d8c7ef; }
 
-    /* Optional placeholders for other invited events if needed */
+    /* Wedding / reception */
     #page-w, #page-r {
-      background: #1a0b12;
-      color: var(--sangeet-gold);
+      color: #4a2b25;
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(220,180,105,.22), transparent 35%),
+        linear-gradient(145deg, #fff8ec, #ead7b7);
+    }
+    .ornament {
+      width: 76px;
+      height: 1px;
+      margin: 1.5rem auto;
+      background: linear-gradient(90deg, transparent, #ad8147, transparent);
+      position: relative;
+    }
+    .ornament::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-55%);
+      padding: 0 .5rem;
+      color: #ad8147;
+      background: #f5e8d1;
+      font-size: .8rem;
+    }
+    .details { display: grid; gap: 1rem; margin-top: 1.2rem; font: 500 .78rem/1.6 Arial,sans-serif; letter-spacing: .08em; }
+    .detail-label { display: block; color: #987344; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; }
+    .details a { color: inherit; text-decoration-color: #b68c54; text-underline-offset: 4px; }
+    .closing { margin-top: 2rem; font-size: .92rem; font-style: italic; }
+
+    .scene-enter { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .event-page.is-visible .scene-enter { opacity: 1; transform: translateY(0); }
+    .event-page.is-leaving .scene-enter { opacity: .15; transform: translateY(-18px); transition-duration: .35s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-<body class="locked">
-
-  <!-- Tap to Open with Indian Flowers -->
-  <div id="flower-curtain" role="dialog" aria-label="Open invitation">
+<body class="curtain-closed">
+  <div id="flower-curtain" aria-label="Wedding invitation opening curtain">
     <div class="flower-panel left"></div>
     <div class="flower-panel right"></div>
-    <button class="open-trigger" id="openBtn" type="button">Tap to Open</button>
+    <button class="open-button" id="open-invite" type="button">✦ Tap to Open ✦</button>
   </div>
 
-  <!-- HALDI PAGE -->
-  <section class="event-page" id="page-h" data-event="h">
-    <div></div>
-    <div class="stage-content">
-      <h1 class="event-label">Haldi</h1>
-      <!-- Swap this SVG for <img src="couple-haldi.png" class="couple-art" alt="Couple in Haldi"> -->
-      <svg class="couple-art" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" aria-label="Couple facing each other covered in haldi">
-        <!-- Groom (left, facing right) -->
-        <circle cx="112" cy="82" r="24" fill="#5e3214"/>
-        <path d="M96 78 Q112 68 128 78 Q122 93 102 92 Z" fill="#f7c815"/>
-        <circle cx="123" cy="86" r="5" fill="#ffd93b" opacity="0.9"/>
-        <path d="M84 114 Q112 106 138 114 L148 235 H76 Z" fill="#fff4c2"/>
-        <path d="M95 145 L138 162 L134 176 L92 162 Z" fill="#f4b41a" opacity="0.85"/>
-
-        <!-- Bride (right, facing left) -->
-        <circle cx="208" cy="84" r="23" fill="#5e3214"/>
-        <path d="M190 66 Q216 58 234 96 L246 235 H204 Z" fill="#ea6b14"/>
-        <circle cx="198" cy="88" r="5" fill="#ffd93b" opacity="0.9"/>
-        <path d="M182 116 Q208 108 234 116 L242 235 H174 Z" fill="#ffe66d"/>
-        <path d="M184 148 L224 166 L218 180 L180 164 Z" fill="#e07a16" opacity="0.85"/>
-
-        <!-- Haldi splashes between them -->
-        <circle cx="156" cy="122" r="7" fill="#fff176" opacity="0.8"/>
-        <circle cx="168" cy="96" r="4.5" fill="#f4b41a" opacity="0.85"/>
-      </svg>
-    </div>
-    <button class="scroll-cue" type="button" data-next="page-s">Scroll</button>
-  </section>
-
-  <!-- SANGEET PAGE -->
-  <section class="event-page" id="page-s" data-event="s">
-    <div class="spotlight"></div>
-    <canvas id="glitter-canvas"></canvas>
-    <div class="stage-content">
-      <h1 class="event-label">Sangeet</h1>
-      <!-- Swap this SVG for <img src="couple-sangeet.png" class="couple-art dance-spinner" alt="Couple dancing"> -->
-      <div class="dance-spinner">
-        <svg class="couple-art" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" aria-label="Couple in formal dancing pose">
-          <!-- Formal dancing silhouettes -->
-          <circle cx="136" cy="76" r="20" fill="#f5d77f"/>
-          <path d="M114 102 L158 102 L166 235 L142 235 L136 168 L128 235 L106 235 Z" fill="#231f38" stroke="#f5d77f" stroke-width="2"/>
-          <!-- Extended dance arms -->
-          <path d="M156 116 L196 102" stroke="#f5d77f" stroke-width="8" stroke-linecap="round"/>
-
-          <circle cx="192" cy="84" r="18" fill="#f5d77f"/>
-          <path d="M174 108 L210 108 L244 235 L154 235 Z" fill="#8b1e3f" stroke="#f5d77f" stroke-width="2"/>
-          <path d="M176 116 L152 106" stroke="#f5d77f" stroke-width="7" stroke-linecap="round"/>
-        </svg>
+  <main id="invitation">
+    <section class="event-page" id="page-h" data-event="h" aria-label="Haldi celebration">
+      <div class="scene-inner">
+        <div class="scene-enter">
+          <p class="eyebrow">A little sunshine, a lot of love</p>
+          <!-- COUPLE ART: replace this SVG with a transparent PNG if preferred. -->
+          <svg class="haldi-art" viewBox="0 0 420 330" role="img" aria-label="Illustration of a bride and groom facing each other at their haldi">
+            <defs>
+              <linearGradient id="yellowCloth" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0a3"/><stop offset="1" stop-color="#d98a18"/></linearGradient>
+              <linearGradient id="creamCloth" x1="0" x2="1"><stop stop-color="#fff8dc"/><stop offset="1" stop-color="#e8c98c"/></linearGradient>
+            </defs>
+            <ellipse cx="210" cy="304" rx="145" ry="15" fill="#9c5b0a" opacity=".16"/>
+            <!-- Groom -->
+            <path d="M98 285 Q102 220 125 185 L174 174 Q194 210 190 285Z" fill="url(#creamCloth)" stroke="#8e5c20" stroke-width="2"/>
+            <path d="M126 190 Q145 205 174 181 L181 245 Q150 260 118 242Z" fill="#e7a51b" opacity=".9"/>
+            <path d="M128 184 Q116 151 133 126 Q150 108 167 128 Q181 150 166 183Z" fill="#9b5837"/>
+            <ellipse cx="150" cy="137" rx="28" ry="35" fill="#b96e48"/>
+            <path d="M124 130 Q130 91 160 103 Q180 110 177 135 Q164 118 146 119 Q135 131 124 130Z" fill="#241b1a"/>
+            <path d="M133 146 Q150 155 165 145" fill="none" stroke="#71391f" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="137" cy="136" r="3" fill="#5b2d08"/><circle cx="160" cy="136" r="3" fill="#5b2d08"/>
+            <path d="M131 128 Q137 120 143 126 M155 126 Q164 119 169 128" fill="none" stroke="#e9b51c" stroke-width="5" stroke-linecap="round"/>
+            <!-- Bride -->
+            <path d="M225 285 Q218 219 244 183 L296 181 Q322 224 325 285Z" fill="url(#yellowCloth)" stroke="#9c5b0a" stroke-width="2"/>
+            <path d="M235 214 Q270 236 310 208 L323 285 L226 285Z" fill="#d97716" opacity=".78"/>
+            <path d="M244 181 Q230 147 250 123 Q276 101 296 128 Q309 153 291 185Z" fill="#21181b"/>
+            <ellipse cx="272" cy="140" rx="27" ry="34" fill="#c77b55"/>
+            <path d="M246 135 Q241 103 271 100 Q301 101 300 135 Q285 115 265 119 Q254 129 246 135Z" fill="#21181b"/>
+            <path d="M255 149 Q272 159 288 147" fill="none" stroke="#783c28" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="260" cy="137" r="3" fill="#512a20"/><circle cx="282" cy="137" r="3" fill="#512a20"/>
+            <path d="M252 128 Q260 121 266 127 M278 127 Q287 120 293 129" fill="none" stroke="#e9b51c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M184 205 Q205 190 225 204" fill="none" stroke="#b96e48" stroke-width="12" stroke-linecap="round"/>
+            <path d="M181 204 Q202 191 225 205" fill="none" stroke="#f2bd36" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#f6c42c"><circle cx="112" cy="100" r="5"/><circle cx="205" cy="75" r="4"/><circle cx="320" cy="105" r="6"/><circle cx="350" cy="190" r="4"/><circle cx="75" cy="205" r="4"/></g>
+            <g fill="#fff1bd"><circle cx="95" cy="150" r="3"/><circle cx="335" cy="70" r="3"/><circle cx="205" cy="260" r="3"/></g>
+          </svg>
+          <p class="haldi-caption">Haldi celebration</p>
+          <p class="event-title">Darshan <span class="ampersand">&</span> Nishi</p>
+        </div>
       </div>
-    </div>
-    <button class="scroll-cue" type="button" data-next="page-w">Scroll</button>
-  </section>
+      <button class="scroll-cue" type="button" aria-label="Scroll to next event">Scroll</button>
+    </section>
 
-  <!-- WEDDING & RECEPTION (shown only if included in ?e=) -->
-  <section class="event-page hidden-event" id="page-w" data-event="w">
-    <div></div>
-    <div class="stage-content"><h1 class="event-label">Wedding</h1></div>
-    <button class="scroll-cue" type="button" data-next="page-r">Scroll</button>
-  </section>
+    <section class="event-page" id="page-s" data-event="s" aria-label="Sangeet celebration">
+      <div class="spotlight"></div>
+      <canvas id="glitter" aria-hidden="true"></canvas>
+      <div class="scene-inner">
+        <div class="scene-enter">
+          <p class="eyebrow sangeet-sub">An evening of rhythm & celebration</p>
+          <!-- DANCING COUPLE ART: replace this SVG with a transparent PNG if preferred. -->
+          <svg class="dance-art" viewBox="0 0 420 350" role="img" aria-label="Illustration of a couple dancing together">
+            <defs>
+              <linearGradient id="brideDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a42f58"/><stop offset="1" stop-color="#42162f"/></linearGradient>
+              <linearGradient id="groomSuit" x1="0" x2="1"><stop stop-color="#303047"/><stop offset="1" stop-color="#090b18"/></linearGradient>
+            </defs>
+            <ellipse cx="210" cy="322" rx="145" ry="14" fill="#000" opacity=".5"/>
+            <!-- Groom, leaning in -->
+            <path d="M160 300 Q144 239 166 174 L212 160 Q243 214 239 300Z" fill="url(#groomSuit)" stroke="#9c8bba" stroke-width="1.5"/>
+            <path d="M171 178 L199 202 L212 164 L225 178 L210 232 L185 212Z" fill="#e8dfd4"/>
+            <path d="M173 162 Q164 128 185 106 Q206 87 222 111 Q234 136 213 166Z" fill="#b87555"/>
+            <path d="M169 122 Q173 83 207 91 Q229 99 226 126 Q207 110 189 117Z" fill="#17141a"/>
+            <path d="M184 137 Q199 145 212 135" fill="none" stroke="#683c31" stroke-width="2"/>
+            <!-- Bride -->
+            <path d="M246 298 Q223 242 242 185 Q271 164 301 184 Q331 231 354 300Z" fill="url(#brideDress)" stroke="#d7ad70" stroke-width="2"/>
+            <path d="M247 204 Q296 235 324 202 L354 300 L235 300Z" fill="#b88a48" opacity=".35"/>
+            <path d="M255 183 Q239 151 259 125 Q282 105 301 128 Q315 155 294 184Z" fill="#17141b"/>
+            <ellipse cx="279" cy="143" rx="25" ry="32" fill="#c9825c"/>
+            <path d="M255 138 Q248 105 278 101 Q308 104 305 137 Q286 116 270 122Z" fill="#17141b"/>
+            <path d="M267 153 Q281 160 294 151" fill="none" stroke="#743c32" stroke-width="2"/>
+            <path d="M218 188 Q240 163 259 181" fill="none" stroke="#c9825c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M214 184 Q238 161 259 179" fill="none" stroke="#d8b36b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M166 185 Q139 155 122 137" fill="none" stroke="#b87555" stroke-width="11" stroke-linecap="round"/>
+            <path d="M302 184 Q331 159 348 139" fill="none" stroke="#c9825c" stroke-width="10" stroke-linecap="round"/>
+            <g fill="#d9b76e"><circle cx="118" cy="125" r="4"/><circle cx="348" cy="126" r="4"/><circle cx="210" cy="65" r="3"/><circle cx="83" cy="235" r="3"/><circle cx="365" cy="220" r="4"/></g>
+            <path d="M245 185 Q270 169 299 185" fill="none" stroke="#e5bd76" stroke-width="2"/>
+          </svg>
+          <p class="event-title sangeet-sub">Sangeet night</p>
+          <h1 class="couple-names">Darshan <span class="ampersand">&</span><br>Nishi</h1>
+        </div>
+      </div>
+      <button class="scroll-cue" type="button" aria-label="Scroll to next event">Scroll</button>
+    </section>
 
-  <section class="event-page hidden-event" id="page-r" data-event="r">
-    <div></div>
-    <div class="stage-content"><h1 class="event-label">Reception</h1></div>
-    <div></div>
-  </section>
+    <section class="event-page" id="page-w" data-event="w" aria-label="Wedding ceremony">
+      <div class="scene-inner">
+        <div class="scene-enter">
+          <p class="eyebrow">Together with our families</p>
+          <h1 class="couple-names">The Wedding<br><span class="ampersand">of</span><br>Darshan & Nishi</h1>
+          <div class="ornament"></div>
+          <div class="details">
+            <div><span class="detail-label">Date</span>Thursday, 11 February 2027</div>
+            <div><span class="detail-label">Time</span>10:30 AM</div>
+            <div><span class="detail-label">Venue</span><a data-map-link href="https://www.google.com/maps/search/?api=1&query=NESCO+Centre+Goregaon+East+Mumbai" target="_blank" rel="noopener">NESCO Centre, Goregaon East, Mumbai</a></div>
+          </div>
+          <p class="closing">Your presence will make our day even more special.</p>
+        </div>
+      </div>
+      <button class="scroll-cue" type="button" aria-label="Scroll to next event">Scroll</button>
+    </section>
+
+    <section class="event-page" id="page-r" data-event="r" aria-label="Wedding reception">
+      <div class="scene-inner">
+        <div class="scene-enter">
+          <p class="eyebrow">Please join us for the</p>
+          <h1 class="couple-names">Wedding<br>Reception</h1>
+          <div class="ornament"></div>
+          <p class="event-title">Darshan <span class="ampersand">&</span> Nishi</p>
+          <div class="details">
+            <div><span class="detail-label">Date</span>Thursday, 11 February 2027</div>
+            <div><span class="detail-label">Time</span>Evening 7:00 PM onwards</div>
+            <div><span class="detail-label">Venue</span><a data-map-link href="https://www.google.com/maps/search/?api=1&query=NESCO+Centre+Goregaon+West+Mumbai" target="_blank" rel="noopener">NESCO Centre, Goregaon West, Mumbai</a></div>
+          </div>
+          <p class="closing">We look forward to your gracious presence and blessings.</p>
+        </div>
+      </div>
+      <button class="scroll-cue" type="button" aria-label="Back to top">Back to top</button>
+    </section>
+  </main>
 
   <script>
-    // 1. Filter visible events by ?e= (e.g. ?e=hs or ?e=hswr)
-    const params = new URLSearchParams(window.location.search);
-    const code = (params.get("e") || "hs").toLowerCase();
-    const pages = Array.from(document.querySelectorAll(".event-page"));
-    const visiblePages = pages.filter(p => code.includes(p.dataset.event));
+    /* CUSTOMIZE EVENT DETAILS HERE */
+    const EVENT_DETAILS = {
+      wedding: { date: "Thursday, 11 February 2027", time: "10:30 AM", venue: "NESCO Centre, Goregaon East, Mumbai", maps: "https://www.google.com/maps/search/?api=1&query=NESCO+Centre+Goregaon+East+Mumbai" },
+      reception: { date: "Thursday, 11 February 2027", time: "Evening 7:00 PM onwards", venue: "NESCO Centre, Goregaon West, Mumbai", maps: "https://www.google.com/maps/search/?api=1&query=NESCO+Centre+Goregaon+West+Mumbai" }
+    };
 
-    pages.forEach(p => {
-      const show = visiblePages.includes(p);
-      p.classList.toggle("hidden-event", !show);
+    /* Add the WhatsApp RSVP number in international format, digits only (India: 91XXXXXXXXXX). */
+    const WHATSAPP_RSVP_PHONE = ""; // e.g. "919876543210"
+
+    const curtain = document.getElementById("flower-curtain");
+    const openButton = document.getElementById("open-invite");
+    const pages = [...document.querySelectorAll(".event-page")];
+
+    function getInvitedEvents() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("e") || "hswr").toLowerCase();
+      const allowed = new Set(["h", "s", "w", "r"]);
+      const codes = [...new Set(raw.split("").filter(code => allowed.has(code)))];
+      return codes.length ? codes : ["h", "s"];
+    }
+
+    const invited = getInvitedEvents();
+    const visiblePages = pages.filter(page => invited.includes(page.dataset.event));
+    pages.forEach(page => {
+      page.hidden = !invited.includes(page.dataset.event);
+      if (page.hidden) page.remove();
     });
 
-    // Wire Scroll buttons to the next visible event page
-    visiblePages.forEach((page, i) => {
+    // Re-wire Scroll controls to the next visible event in the original DOM order.
+    visiblePages.forEach((page, index) => {
       const cue = page.querySelector(".scroll-cue");
-      if (!cue) return;
-      const next = visiblePages[i + 1];
-      if (!next) {
-        cue.style.display = "none";
+      const next = visiblePages[index + 1];
+      if (next) {
+        cue.textContent = "Scroll";
+        cue.setAttribute("aria-label", "Scroll to next event");
+        cue.addEventListener("click", () => next.scrollIntoView({ behavior: "smooth", block: "start" }));
       } else {
-        cue.addEventListener("click", () => {
-          page.classList.add("retracting");
-          next.scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => page.classList.remove("retracting"), 900);
-        });
+        cue.textContent = "Back to top";
+        cue.setAttribute("aria-label", "Back to top");
+        cue.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
       }
     });
 
-    // Retract leaving page on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle("retracting", !entry.isIntersecting && entry.boundingClientRect.top < 0);
-      });
-    }, { threshold: 0.35 });
-    visiblePages.forEach(p => observer.observe(p));
-
-    // 2. Tap to Open: shake flowers, then retract outward
-    const curtain = document.getElementById("flower-curtain");
-    document.getElementById("openBtn").addEventListener("click", () => {
-      curtain.classList.add("shaking");
-      setTimeout(() => {
-        curtain.classList.remove("shaking");
-        curtain.classList.add("opening");
-        document.body.classList.remove("locked");
-      }, 420);
-      setTimeout(() => curtain.classList.add("done"), 1500);
+    openButton.addEventListener("click", () => {
+      if (curtain.classList.contains("is-opening")) return;
+      curtain.classList.add("is-shaking");
+      window.setTimeout(() => {
+        curtain.classList.add("is-opening");
+        document.body.classList.remove("curtain-closed");
+      }, 360);
+      window.setTimeout(() => {
+        curtain.style.display = "none";
+      }, 1600);
     });
 
-    // 3. Sangeet Glitter Shower
-    const canvas = document.getElementById("glitter-canvas");
-    const ctx = canvas.getContext("2d");
-    let specks = [];
+    // Fade/retract scene content as it leaves the viewport and reveal the next scene.
+    const sceneObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        entry.target.classList.toggle("is-leaving", !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      });
+    }, { threshold: 0.28 });
+    visiblePages.forEach(page => sceneObserver.observe(page));
 
-    function resizeGlitter() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      specks = Array.from({ length: 95 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 0.9 + Math.random() * 2.4,
-        vy: 0.45 + Math.random() * 1.15,
-        vx: (Math.random() - 0.5) * 0.5,
-        phase: Math.random() * Math.PI * 2,
-        color: Math.random() > 0.35 ? "#f5d77f" : "#ffffff"
+    // Sangeet glitter canvas: DPR-aware, and animation pauses while the scene is off-screen.
+    const canvas = document.getElementById("glitter");
+    const ctx = canvas.getContext("2d");
+    const sangeetPage = document.getElementById("page-s");
+    let glitterActive = false;
+    let rafId = 0;
+    let particles = [];
+    let lastFrame = 0;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = Array.from({ length: Math.min(100, Math.floor(rect.width / 4)) }, () => ({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        speed: .25 + Math.random() * .8,
+        radius: .5 + Math.random() * 1.5,
+        alpha: .25 + Math.random() * .7,
+        drift: (Math.random() - .5) * .35
       }));
     }
-    window.addEventListener("resize", resizeGlitter);
-    resizeGlitter();
-
-    (function drawGlitter() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of specks) {
-        s.y += s.vy;
-        s.x += s.vx + Math.sin(s.phase) * 0.25;
-        s.phase += 0.08;
-        if (s.y > canvas.height) {
-          s.y = -8;
-          s.x = Math.random() * canvas.width;
-        }
-        ctx.globalAlpha = 0.45 + 0.55 * Math.sin(s.phase);
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+    function drawGlitter(timestamp) {
+      if (!glitterActive) return;
+      if (timestamp - lastFrame > 32) {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.y += p.speed;
+          p.x += p.drift;
+          if (p.y > h + 4) { p.y = -4; p.x = Math.random() * w; }
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(245,218,164,${p.alpha})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "rgba(237,196,119,.7)";
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        lastFrame = timestamp;
       }
-      requestAnimationFrame(drawGlitter);
-    })();
+      rafId = requestAnimationFrame(drawGlitter);
+    }
+    function setGlitterActive(active) {
+      glitterActive = active;
+      if (active) {
+        resizeCanvas();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(drawGlitter);
+      } else {
+        cancelAnimationFrame(rafId);
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      }
+    }
+    if (sangeetPage) {
+      const glitterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => setGlitterActive(entry.isIntersecting));
+      }, { threshold: .15 });
+      glitterObserver.observe(sangeetPage);
+      window.addEventListener("resize", () => { if (glitterActive) resizeCanvas(); }, { passive: true });
+    }
   </script>
 </body>
 </html>
