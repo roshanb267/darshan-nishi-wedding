@@ -2,41 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <!-- WhatsApp Preview Tags -->
-  <meta property="og:title" content="Darshan & Nishi — Wedding Invitation" />
-  <meta property="og:description" content="Tap to open our wedding invitation." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" />
-  <meta property="og:type" content="website" />
-
+  <!-- ===== WHATSAPP & SOCIAL PREVIEW TAGS ===== -->
   <title>Darshan & Nishi — Wedding Invitation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="With the blessings of our families, we joyfully invite you to celebrate the wedding of Darshan & Nishi." />
+
+  <meta property="og:site_name" content="Darshan & Nishi Wedding" />
+  <meta property="og:title" content="Darshan & Nishi — Wedding Invitation" />
+  <meta property="og:description" content="Tap to open our wedding invitation & view event details." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://roshanb267.github.io/darshan-nishi-wedding/" />
+  <!-- Upload a 1200x630 image named preview.jpg to your repo root for guaranteed WhatsApp previews -->
+  <meta property="og:image" content="https://roshanb267.github.io/darshan-nishi-wedding/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Darshan & Nishi — Wedding Invitation" />
+  <meta name="twitter:description" content="Tap to open our wedding invitation & view event details." />
+  <meta name="twitter:image" content="https://roshanb267.github.io/darshan-nishi-wedding/preview.jpg" />
+
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --maroon-deep: #3d0c14;
-      --maroon: #6e1a28;
+      --bg-deep: #2b070e;
+      --maroon: #5e1522;
       --gold: #d9b44a;
-      --gold-light: #f6e3a1;
-      --cream: #fcf7f0;
-      --text: #2e2426;
+      --gold-soft: #f5e2a8;
+      --ivory: #fbf7f0;
+      --card: #ffffff;
+      --ink: #2b2123;
+      --muted: #6c5b5e;
+      --border: #e8dac5;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--cream);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
       overflow-x: hidden;
     }
 
-    /* Lock scroll until user taps Open */
-    body.locked { overflow: hidden; height: 100vh; }
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
 
-    /* ===== FULLSCREEN GLITTER CANVAS ===== */
+    /* ===== GLITTER CANVAS ===== */
     #glitter-canvas {
       position: fixed;
       inset: 0;
@@ -46,81 +68,115 @@
       z-index: 200;
     }
 
-    /* ===== INITIAL TAP TO OPEN OVERLAY ===== */
+    /* ===== COVER SCREEN ===== */
     #cover {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #6e1a28 0%, #3d0c14 100%);
+      height: 100vh;
+      height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(217,180,74,0.12) 0%, transparent 55%),
+        radial-gradient(circle at center, #651725 0%, #2b070e 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       z-index: 150;
-      padding: 24px;
-      transition: opacity 1.1s ease, visibility 1.1s ease;
+      padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
+      transition: opacity 1s ease, visibility 1s ease;
     }
-    #cover.hidden {
-      opacity: 0;
-      visibility: hidden;
+    #cover.hidden { opacity: 0; visibility: hidden; }
+
+    .cover-frame {
+      border: 1px solid rgba(217, 180, 74, 0.35);
+      border-radius: 200px 200px 24px 24px;
+      padding: 56px 38px 44px;
+      width: min(310px, 84vw);
+      background: rgba(43, 7, 14, 0.35);
+      backdrop-filter: blur(4px);
+    }
+    .cover-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      opacity: 0.85;
+      margin-bottom: 14px;
     }
     .cover-monogram {
       font-family: 'Great Vibes', cursive;
-      font-size: 4.8rem;
+      font-size: 4.5rem;
       color: var(--gold);
-      margin-bottom: 24px;
-      text-shadow: 0 0 24px rgba(217, 180, 74, 0.4);
+      line-height: 1.1;
+      margin-bottom: 28px;
+      text-shadow: 0 0 28px rgba(217, 180, 74, 0.35);
     }
     .btn-open {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #2c1400;
+      background: linear-gradient(135deg, #f7e6ad 0%, #d4ac3f 100%);
+      color: #2b1300;
       border: none;
-      padding: 14px 44px;
+      padding: 13px 40px;
       border-radius: 50px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
       font-weight: 500;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 30px rgba(217, 180, 74, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 20px rgba(217, 180, 74, 0.25);
       transition: transform 0.2s ease;
     }
     .btn-open:active { transform: scale(0.96); }
 
-    /* ===== REVEALED HERO (TEMPLE + COUPLE + ZOOM) ===== */
+    /* ===== HERO SCENE (100dvh MOBILE SAFE) ===== */
     .hero-scene {
       position: relative;
       min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
-      background: radial-gradient(circle at 50% 42%, #7d1e2f 0%, #3d0c14 78%, #26060b 100%);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245,226,168,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 38%, #6d1928 0%, #2b070e 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      padding:
+        max(28px, env(safe-area-inset-top))
+        20px
+        calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .hero-center {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      padding: 40px 20px 80px;
+      flex: 1;
+      width: 100%;
     }
 
-    /* Animated zoom wrapper */
+    /* Animated zoom wrapper — sized safely for mobile screens */
     .temple-stage {
-      width: min(360px, 88vw);
-      transform: scale(0.88);
+      width: min(300px, 74vw);
+      transform: scale(0.86);
       opacity: 0;
-      transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.6s ease;
+      transition: transform 2.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
     }
     body.revealed .temple-stage {
-      transform: scale(1.06);
+      transform: scale(1.04);
       opacity: 1;
     }
 
     .title-block {
-      margin-top: -12px;
-      z-index: 5;
+      margin-top: -6px;
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1.4s ease 0.5s, transform 1.4s ease 0.5s;
+      transform: translateY(16px);
+      transition: opacity 1.3s ease 0.45s, transform 1.3s ease 0.45s;
     }
     body.revealed .title-block {
       opacity: 1;
@@ -128,214 +184,222 @@
     }
     .title-eyebrow {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.95rem;
-      letter-spacing: 4px;
+      font-size: 0.9rem;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      color: var(--gold-light);
-      opacity: 0.9;
+      color: var(--gold-soft);
+      opacity: 0.85;
     }
     .title-names {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.9rem, 9vw, 4.2rem);
+      font-size: clamp(2.8rem, 10vw, 4.1rem);
       font-weight: 400;
       color: var(--gold);
       line-height: 1.15;
-      margin: 6px 0 2px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+      margin: 4px 0 0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
     .title-sub {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       letter-spacing: 5px;
       text-transform: uppercase;
-      color: #f8e8c8;
+      color: #f6e8ca;
+      margin-top: 2px;
     }
 
-    /* Scroll cue */
+    /* In-flow Scroll button — never overlaps or hides behind phone nav bar */
     .scroll-cue {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--gold-light);
+      flex-shrink: 0;
+      margin-top: 12px;
+      color: var(--gold-soft);
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
+      padding: 8px 20px;
       font-size: 0.72rem;
       letter-spacing: 3px;
       text-transform: uppercase;
       opacity: 0;
-      transition: opacity 1.2s ease 1.4s;
+      transition: opacity 1.1s ease 1.1s;
     }
-    body.revealed .scroll-cue { opacity: 0.9; }
+    body.revealed .scroll-cue { opacity: 0.95; }
     .scroll-arrow {
-      width: 14px;
-      height: 14px;
-      border-right: 1.5px solid var(--gold-light);
-      border-bottom: 1.5px solid var(--gold-light);
+      width: 12px;
+      height: 12px;
+      border-right: 1.5px solid var(--gold-soft);
+      border-bottom: 1.5px solid var(--gold-soft);
       transform: rotate(45deg);
       animation: bounce 1.8s infinite;
     }
     @keyframes bounce {
       0%, 100% { transform: rotate(45deg) translate(0, 0); }
-      50% { transform: rotate(45deg) translate(5px, 5px); }
+      50% { transform: rotate(45deg) translate(4px, 4px); }
     }
 
-    /* ===== MINIMAL EVENT DETAILS SECTION ===== */
+    /* ===== EVENTS SECTION ===== */
     .events-section {
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
-      padding: 56px 22px 64px;
+      padding: 52px 20px calc(56px + env(safe-area-inset-bottom));
       text-align: center;
+    }
+    .divider-ornament {
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 8px;
+      margin-bottom: 8px;
     }
     .section-heading {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.6rem;
+      font-size: 2.65rem;
       color: var(--maroon);
       font-weight: 400;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .event-card {
-      background: #ffffff;
-      border: 1px solid #eadcc9;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-top: 3px solid var(--gold);
-      border-radius: 14px;
-      padding: 24px 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(61, 12, 20, 0.05);
+      border-radius: 16px;
+      padding: 26px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(43, 7, 14, 0.05);
     }
     .event-card h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+      font-size: 1.8rem;
       font-weight: 600;
       color: var(--maroon);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
     }
     .event-time {
-      font-size: 0.92rem;
-      color: #444;
-      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .event-rule {
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 12px;
+      opacity: 0.65;
     }
     .event-venue {
-      font-size: 0.9rem;
-      color: #555;
-      line-height: 1.5;
-      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
     }
-    .event-venue strong { color: #222; font-weight: 500; }
+    .event-venue strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
 
     .btn-map {
       display: inline-block;
-      padding: 8px 22px;
+      padding: 9px 24px;
       border: 1px solid var(--maroon);
       color: var(--maroon);
       border-radius: 50px;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      transition: background 0.2s, color 0.2s;
     }
+    .btn-map:active { background: var(--maroon); color: #fff; }
 
     .rsvp-wrap {
-      margin-top: 34px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .rsvp-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
     .btn-rsvp {
       display: inline-block;
       background: var(--maroon);
-      color: var(--gold-light);
-      padding: 12px 32px;
+      color: var(--gold-soft);
+      padding: 13px 34px;
       border-radius: 50px;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 500;
       letter-spacing: 1px;
+      box-shadow: 0 8px 22px rgba(94, 21, 34, 0.22);
     }
   </style>
 </head>
 <body class="locked">
 
-  <!-- Glitter Particle Layer -->
   <canvas id="glitter-canvas"></canvas>
 
-  <!-- Step 1: Minimal Cover with Open Button -->
+  <!-- Step 1: Minimal Cover -->
   <div id="cover">
-    <div class="cover-monogram">D & N</div>
-    <button class="btn-open" id="openBtn">Open</button>
+    <div class="cover-frame">
+      <p class="cover-eyebrow">Wedding Invite</p>
+      <div class="cover-monogram">D & N</div>
+      <button class="btn-open" id="openBtn">Open</button>
+    </div>
   </div>
 
-  <!-- Step 2: Revealed Temple & Couple Scene (with zoom) -->
+  <!-- Step 2: Temple & Couple Reveal -->
   <section class="hero-scene">
-    <div class="temple-stage">
-      <!-- Illustrated Indian Temple Arch + Couple Holding Hands -->
-      <svg viewBox="0 0 360 320" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Couple holding hands in a temple">
-        <defs>
-          <radialGradient id="halo" cx="50%" cy="62%" r="48%">
-            <stop offset="0%" stop-color="#f6e3a1" stop-opacity="0.55" />
-            <stop offset="60%" stop-color="#d9b44a" stop-opacity="0.18" />
-            <stop offset="100%" stop-color="#6e1a28" stop-opacity="0" />
-          </radialGradient>
-        </defs>
+    <div class="hero-center">
+      <div class="temple-stage">
+        <svg viewBox="0 0 360 320" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Couple holding hands in a temple">
+          <defs>
+            <radialGradient id="halo" cx="50%" cy="62%" r="48%">
+              <stop offset="0%" stop-color="#f6e3a1" stop-opacity="0.52" />
+              <stop offset="60%" stop-color="#d9b44a" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#5e1522" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="180" cy="195" r="135" fill="url(#halo)" />
+          <path d="M52 295 V145 Q52 80 180 34 Q308 80 308 145 V295" fill="none" stroke="#d9b44a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M68 295 V150 Q68 95 180 54 Q292 95 292 150 V295" fill="none" stroke="#f6e3a1" stroke-width="1.5" opacity="0.6"/>
+          <path d="M180 12 L185 24 L180 34 L175 24 Z" fill="#f6e3a1"/>
+          <circle cx="180" cy="34" r="5" fill="#d9b44a"/>
+          <rect x="44" y="150" width="16" height="145" rx="3" fill="#d9b44a" opacity="0.85"/>
+          <rect x="300" y="150" width="16" height="145" rx="3" fill="#d9b44a" opacity="0.85"/>
+          <rect x="28" y="295" width="304" height="8" rx="4" fill="#d9b44a" opacity="0.9"/>
+          <rect x="14" y="305" width="332" height="7" rx="3.5" fill="#f6e3a1" opacity="0.45"/>
+          <line x1="115" y1="88" x2="115" y2="128" stroke="#f6e3a1" stroke-width="1.2" opacity="0.8"/>
+          <circle cx="115" cy="131" r="4" fill="#f6e3a1"/>
+          <line x1="245" y1="88" x2="245" y2="128" stroke="#f6e3a1" stroke-width="1.2" opacity="0.8"/>
+          <circle cx="245" cy="131" r="4" fill="#f6e3a1"/>
+          <g fill="#f6e3a1">
+            <circle cx="152" cy="176" r="12"/>
+            <path d="M139 175 Q152 157 166 173 Q158 179 140 178 Z"/>
+            <path d="M136 196 Q152 190 166 196 L172 252 L166 295 H155 L152 260 L149 295 H138 L134 252 Z"/>
+            <path d="M164 202 L180 226" stroke="#f6e3a1" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <g fill="#f6e3a1">
+            <circle cx="206" cy="182" r="11"/>
+            <path d="M196 174 Q210 164 222 184 Q228 214 234 246 L216 246 Z" opacity="0.8"/>
+            <path d="M194 202 Q206 196 218 202 L236 295 H176 Z"/>
+            <path d="M195 207 L180 226" stroke="#f6e3a1" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <circle cx="180" cy="226" r="4.5" fill="#ffffff" opacity="0.92"/>
+        </svg>
+      </div>
 
-        <!-- Warm temple glow behind couple -->
-        <circle cx="180" cy="195" r="135" fill="url(#halo)" />
-
-        <!-- Ornate Temple Arch (Mandap) -->
-        <path d="M52 295 V145 Q52 80 180 34 Q308 80 308 145 V295"
-              fill="none" stroke="#d9b44a" stroke-width="4" stroke-linecap="round"/>
-        <path d="M68 295 V150 Q68 95 180 54 Q292 95 292 150 V295"
-              fill="none" stroke="#f6e3a1" stroke-width="1.5" opacity="0.65"/>
-
-        <!-- Temple Kalash (top finial) -->
-        <path d="M180 12 L185 24 L180 34 L175 24 Z" fill="#f6e3a1"/>
-        <circle cx="180" cy="34" r="5" fill="#d9b44a"/>
-
-        <!-- Pillars -->
-        <rect x="44" y="150" width="16" height="145" rx="3" fill="#d9b44a" opacity="0.85"/>
-        <rect x="300" y="150" width="16" height="145" rx="3" fill="#d9b44a" opacity="0.85"/>
-        <!-- Temple Base Steps -->
-        <rect x="28" y="295" width="304" height="8" rx="4" fill="#d9b44a" opacity="0.9"/>
-        <rect x="14" y="305" width="332" height="7" rx="3.5" fill="#f6e3a1" opacity="0.45"/>
-
-        <!-- Hanging Diyas / Bells -->
-        <line x1="115" y1="88" x2="115" y2="128" stroke="#f6e3a1" stroke-width="1.2" opacity="0.8"/>
-        <circle cx="115" cy="131" r="4" fill="#f6e3a1"/>
-        <line x1="245" y1="88" x2="245" y2="128" stroke="#f6e3a1" stroke-width="1.2" opacity="0.8"/>
-        <circle cx="245" cy="131" r="4" fill="#f6e3a1"/>
-
-        <!-- Groom Silhouette (Left) -->
-        <g fill="#f6e3a1">
-          <!-- Turban / Head -->
-          <circle cx="152" cy="176" r="12"/>
-          <path d="M139 175 Q152 157 166 173 Q158 179 140 178 Z"/>
-          <!-- Sherwani Body -->
-          <path d="M136 196 Q152 190 166 196 L172 252 L166 295 H155 L152 260 L149 295 H138 L134 252 Z"/>
-          <!-- Arm reaching to hold hand -->
-          <path d="M164 202 L180 226" stroke="#f6e3a1" stroke-width="7" stroke-linecap="round"/>
-        </g>
-
-        <!-- Bride Silhouette (Right) -->
-        <g fill="#f6e3a1">
-          <!-- Head + Dupatta / Veil -->
-          <circle cx="206" cy="182" r="11"/>
-          <path d="M196 174 Q210 164 222 184 Q228 214 234 246 L216 246 Z" opacity="0.8"/>
-          <!-- Lehenga Body -->
-          <path d="M194 202 Q206 196 218 202 L236 295 H176 Z"/>
-          <!-- Arm reaching to hold hand -->
-          <path d="M195 207 L180 226" stroke="#f6e3a1" stroke-width="6" stroke-linecap="round"/>
-        </g>
-
-        <!-- Subtle spark where hands meet -->
-        <circle cx="180" cy="226" r="4.5" fill="#ffffff" opacity="0.9"/>
-      </svg>
-    </div>
-
-    <div class="title-block">
-      <p class="title-eyebrow">You Are Invited</p>
-      <h1 class="title-names">Darshan & Nishi</h1>
-      <p class="title-sub">Wedding</p>
+      <div class="title-block">
+        <p class="title-eyebrow">Together with our families</p>
+        <h1 class="title-names">Darshan & Nishi</h1>
+        <p class="title-sub">Wedding</p>
+      </div>
     </div>
 
     <a href="#events" class="scroll-cue">
@@ -344,49 +408,55 @@
     </a>
   </section>
 
-  <!-- Step 3: Filtered Events Section -->
+  <!-- Step 3: Filtered Events -->
   <section id="events" class="events-section">
+    <div class="divider-ornament">• • •</div>
     <h2 class="section-heading">Schedule & Venue</h2>
 
-    <!-- HALDI (code: h) -->
+    <!-- HALDI (h) -->
     <div class="event-card" data-event="h">
       <h3>Haldi</h3>
       <p class="event-time">Saturday, Feb 13, 2027 • 10:30 AM</p>
+      <div class="event-rule"></div>
       <p class="event-venue"><strong>Venue Name</strong><br>Full Address Line, Mumbai</p>
-      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">Google Maps</a>
+      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
-    <!-- SANGEET (code: s) -->
+    <!-- SANGEET (s) -->
     <div class="event-card" data-event="s">
       <h3>Sangeet</h3>
       <p class="event-time">Saturday, Feb 13, 2027 • 7:00 PM</p>
+      <div class="event-rule"></div>
       <p class="event-venue"><strong>Venue Name</strong><br>Full Address Line, Mumbai</p>
-      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">Google Maps</a>
+      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
-    <!-- WEDDING (code: w) -->
+    <!-- WEDDING (w) -->
     <div class="event-card" data-event="w">
       <h3>Wedding</h3>
       <p class="event-time">Sunday, Feb 14, 2027 • 6:30 PM</p>
+      <div class="event-rule"></div>
       <p class="event-venue"><strong>Venue Name</strong><br>Full Address Line, Mumbai</p>
-      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">Google Maps</a>
+      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
-    <!-- RECEPTION (code: r) -->
+    <!-- RECEPTION (r) -->
     <div class="event-card" data-event="r">
       <h3>Reception</h3>
       <p class="event-time">Sunday, Feb 14, 2027 • 8:30 PM</p>
+      <div class="event-rule"></div>
       <p class="event-venue"><strong>Venue Name</strong><br>Full Address Line, Mumbai</p>
-      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">Google Maps</a>
+      <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="rsvp-wrap">
-      <a id="rsvpBtn" class="btn-rsvp" href="#" target="_blank">RSVP on WhatsApp</a>
+      <p class="rsvp-note">We look forward to celebrating with you</p>
+      <a id="rsvpBtn" class="btn-rsvp" href="#" target="_blank" rel="noopener">RSVP on WhatsApp</a>
     </div>
   </section>
 
   <script>
-    // ===== 1. GLITTER BURST & SETTLE ANIMATION =====
+    // Glitter burst
     const canvas = document.getElementById("glitter-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -404,17 +474,17 @@
     function createGlitterBurst() {
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
-      for (let i = 0; i < 190; i++) {
+      for (let i = 0; i < 180; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 1.5 + Math.random() * 8.5;
+        const speed = 1.5 + Math.random() * 8;
         particles.push({
-          x: cx + (Math.random() - 0.5) * 60,
-          y: cy + (Math.random() - 0.5) * 60,
+          x: cx + (Math.random() - 0.5) * 50,
+          y: cy + (Math.random() - 0.5) * 50,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2.2,
-          size: 1.5 + Math.random() * 3.8,
+          vy: Math.sin(angle) * speed - 2,
+          size: 1.4 + Math.random() * 3.6,
           alpha: 1,
-          decay: 0.004 + Math.random() * 0.008,
+          decay: 0.0045 + Math.random() * 0.008,
           twinkle: Math.random() * Math.PI * 2,
           color: colors[Math.floor(Math.random() * colors.length)]
         });
@@ -430,15 +500,11 @@
       particles.forEach((p, idx) => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.06;        // gentle gravity so glitter settles
+        p.vy += 0.06;
         p.vx *= 0.985;
         p.twinkle += 0.25;
         p.alpha -= p.decay;
-
-        if (p.alpha <= 0) {
-          particles.splice(idx, 1);
-          return;
-        }
+        if (p.alpha <= 0) { particles.splice(idx, 1); return; }
         const shimmer = 0.55 + 0.45 * Math.sin(p.twinkle);
         ctx.globalAlpha = Math.max(0, p.alpha * shimmer);
         ctx.fillStyle = p.color;
@@ -446,26 +512,19 @@
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       });
-
-      if (particles.length > 0) {
-        requestAnimationFrame(renderGlitter);
-      } else {
-        animating = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
+      if (particles.length > 0) requestAnimationFrame(renderGlitter);
+      else { animating = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
     }
 
-    // Trigger on Open click
     document.getElementById("openBtn").addEventListener("click", () => {
       createGlitterBurst();
       document.getElementById("cover").classList.add("hidden");
       document.body.classList.remove("locked");
       document.body.classList.add("revealed");
-      // Soft second shimmer wave
-      setTimeout(createGlitterBurst, 350);
+      setTimeout(createGlitterBurst, 320);
     });
 
-    // ===== 2. EVENT FILTERING (?e=hw, ?e=sr, ?e=hswr) =====
+    // Event filtering (?e=hw, ?e=sr, ?e=hswr)
     const eventNames = { h: "Haldi", s: "Sangeet", w: "Wedding", r: "Reception" };
     const params = new URLSearchParams(window.location.search);
     const code = (params.get("e") || "hswr").toLowerCase();
@@ -481,8 +540,7 @@
       }
     });
 
-    // Replace with your real WhatsApp number (no + or spaces)
-    const rsvpPhone = "919876543210";
+    const rsvpPhone = "919876543210"; // Replace with real WhatsApp number
     const msg = `Hi! Confirming my attendance for: ${invited.join(", ")}.`;
     document.getElementById("rsvpBtn").href =
       `https://wa.me/${rsvpPhone}?text=${encodeURIComponent(msg)}`;
