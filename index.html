@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ========== 1. WHATSAPP PREVIEW TAGS (EDIT THESE) ========== -->
+  <meta property="og:title" content="You're Invited: Darshan & Nishi's Wedding" />
+  <meta property="og:description" content="Tap to open our interactive wedding invitation, schedule, maps, and RSVP." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:type" content="website" />
+
+  <title>Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #7c1d2c;   /* Royal Maroon */
+      --gold: #d4af37;      /* Antique Gold */
+      --bg: #fdf8f2;        /* Warm Cream */
+      --text: #333333;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen Tap-to-Open Cover */
+    #cover {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #4e101b 0%, #7c1d2c 60%, #992638 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1000;
+      padding: 24px;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+    #cover.open {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cover-label {
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #f3e5ab;
+      margin-bottom: 10px;
+    }
+    .monogram {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+    .cover-text {
+      max-width: 320px;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .btn-open {
+      margin-top: 28px;
+      padding: 14px 36px;
+      background: var(--gold);
+      color: #2b1a00;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Main Card Layout */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0,0,0,0.08);
+      text-align: center;
+      padding-bottom: 48px;
+    }
+    .hero {
+      background: linear-gradient(rgba(78,16,27,0.75), rgba(124,29,44,0.85)),
+                  url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80') center/cover;
+      color: #ffffff;
+      padding: 64px 20px 56px;
+    }
+    .hero .subtitle {
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #f3e5ab;
+    }
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      font-weight: 400;
+      margin: 12px 0;
+      color: #fff6d6;
+    }
+    .hero .date-line {
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    /* Countdown Timer */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: -26px 16px 28px;
+      position: relative;
+      z-index: 2;
+    }
+    .time-box {
+      background: #ffffff;
+      padding: 12px 6px;
+      border-radius: 12px;
+      width: 72px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      border-bottom: 3px solid var(--gold);
+    }
+    .time-box span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .time-box small {
+      font-size: 0.65rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Sections & Event Cards */
+    .section {
+      padding: 18px 22px;
+    }
+    .section h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .event-card {
+      background: var(--bg);
+      border: 1px solid #eadcc9;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .event-card h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .event-card p {
+      font-size: 0.9rem;
+      color: #444;
+      margin: 3px 0;
+    }
+    .btn-map {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 20px;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* RSVP Button */
+    .btn-whatsapp {
+      display: inline-block;
+      background: #25D366;
+      color: #ffffff;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 10px;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: #666;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 2. COVER SCREEN (EDIT NAMES & INITIALS) ========== -->
+  <div id="cover">
+    <p class="cover-label">Wedding Invitation</p>
+    <div class="monogram">D & N</div>
+    <p class="cover-text">With the blessings of our families, you are cordially invited to celebrate with us.</p>
+    <button class="btn-open" onclick="openInvite()">Tap to Open</button>
+  </div>
+
+  <!-- ========== 3. MAIN PAGE CONTENT ========== -->
+  <div class="container">
+    <div class="hero">
+      <p class="subtitle">We Are Getting Married</p>
+      <h1>Darshan & Nishi</h1>
+      <p class="date-line">February 14, 2027 • Mumbai</p>
+    </div>
+
+    <!-- Live Countdown -->
+    <div class="countdown">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+    </div>
+
+    <!-- ========== 4. EVENTS (EDIT DATES, TIMES, VENUES & MAPS) ========== -->
+    <div class="section">
+      <h2>Wedding Events</h2>
+
+      <!-- HALDI (code: h) -->
+      <div class="event-card" data-event="h">
+        <h3>Haldi</h3>
+        <p><strong>Date:</strong> Saturday, Feb 13, 2027</p>
+        <p><strong>Time:</strong> 10:30 AM onwards</p>
+        <p><strong>Venue:</strong> Venue Name, Area, Mumbai</p>
+        <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">View on Google Maps</a>
+      </div>
+
+      <!-- SANGEET (code: s) -->
+      <div class="event-card" data-event="s">
+        <h3>Sangeet</h3>
+        <p><strong>Date:</strong> Saturday, Feb 13, 2027</p>
+        <p><strong>Time:</strong> 7:00 PM onwards</p>
+        <p><strong>Venue:</strong> Venue Name, Area, Mumbai</p>
+        <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">View on Google Maps</a>
+      </div>
+
+      <!-- WEDDING (code: w) -->
+      <div class="event-card" data-event="w">
+        <h3>Shubh Vivah (Wedding)</h3>
+        <p><strong>Date:</strong> Sunday, Feb 14, 2027</p>
+        <p><strong>Time:</strong> 6:30 PM onwards</p>
+        <p><strong>Venue:</strong> Venue Name, Area, Mumbai</p>
+        <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">View on Google Maps</a>
+      </div>
+
+      <!-- RECEPTION (code: r) -->
+      <div class="event-card" data-event="r">
+        <h3>Reception</h3>
+        <p><strong>Date:</strong> Sunday, Feb 14, 2027</p>
+        <p><strong>Time:</strong> 8:30 PM onwards</p>
+        <p><strong>Venue:</strong> Venue Name, Area, Mumbai</p>
+        <a class="btn-map" href="https://maps.google.com/?q=Mumbai" target="_blank">View on Google Maps</a>
+      </div>
+    </div>
+
+    <!-- RSVP Section -->
+    <div class="section">
+      <h2>RSVP</h2>
+      <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">
+        We would love to celebrate with you! Please confirm your attendance on WhatsApp.
+      </p>
+      <a id="rsvpBtn" class="btn-whatsapp" href="#" target="_blank">Confirm via WhatsApp</a>
+    </div>
+
+    <div class="footer-note">
+      With love,<br />
+      <strong>Bakka & Family</strong>
+    </div>
+  </div>
+
+  <!-- ========== 5. JAVASCRIPT (COUNTDOWN & EVENT FILTERING) ========== -->
+  <script>
+    // Open Cover Animation
+    function openInvite() {
+      document.getElementById("cover").classList.add("open");
+    }
+
+    // SET YOUR WEDDING DATE & TIME HERE:
+    const weddingDate = new Date("Feb 14, 2027 18:30:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+      if (distance < 0) return;
+
+      document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+    }, 1000);
+
+    // SHOW ONLY EVENTS LISTED IN URL (?e=hw, ?e=sr, ?e=hswr, etc.)
+    const eventNames = { h: "Haldi", s: "Sangeet", w: "Wedding", r: "Reception" };
+    const params = new URLSearchParams(window.location.search);
+    const code = (params.get("e") || "hswr").toLowerCase(); // Defaults to all 4 if no ?e= is given
+
+    const invitedEvents = [];
+    document.querySelectorAll(".event-card").forEach(card => {
+      const key = card.dataset.event;
+      if (code.includes(key)) {
+        card.style.display = "block";
+        invitedEvents.push(eventNames[key]);
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    // SET YOUR WHATSAPP RSVP NUMBER HERE (country code + number, NO + or spaces):
+    const rsvpPhone = "919876543210";
+    const rsvpMessage = `Hi! I would love to confirm my attendance for: ${invitedEvents.join(", ")}.`;
+    document.getElementById("rsvpBtn").href =
+      `https://wa.me/${rsvpPhone}?text=${encodeURIComponent(rsvpMessage)}`;
+  </script>
+</body>
+</html>
