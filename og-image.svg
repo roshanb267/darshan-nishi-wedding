@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#faf3e8"/><stop offset="1" stop-color="#f3dfc2"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="130" cy="110" r="180" fill="#e09a1a" opacity=".22"/>
+  <circle cx="1080" cy="540" r="190" fill="#9b1d2a" opacity=".18"/>
+  <g fill="none" stroke="#c9a227" stroke-width="3" opacity=".7"><path d="M90 315c80-120 150-120 230 0s150 120 230 0"/><path d="M650 315c80-120 150-120 230 0s150 120 230 0"/></g>
+  <text x="600" y="180" text-anchor="middle" font-size="34" letter-spacing="8" fill="#9b1d2a" font-family="Georgia,serif">II SHREE GANESHAYA NAMAH II</text>
+  <text x="600" y="330" text-anchor="middle" font-size="112" fill="#9b1d2a" font-family="Georgia,serif">Darshan &amp; Nishi</text>
+  <text x="600" y="415" text-anchor="middle" font-size="42" fill="#3b2418" font-family="Georgia,serif">10 &amp; 11 February 2027 · Mumbai</text>
+  <text x="600" y="500" text-anchor="middle" font-size="28" fill="#9b1d2a" font-family="Georgia,serif">#DarshanWedsNishi</text>
+</svg>
